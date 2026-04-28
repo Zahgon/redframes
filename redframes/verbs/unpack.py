@@ -5,9 +5,4 @@ from ..types import Column, PandasDataFrame
 
 
 def unpack(df: PandasDataFrame, column: Column, sep: str) -> PandasDataFrame:
-    _check_type(column, str)
-    _check_type(sep, str)
-    df = df.assign(**{column: df[column].str.split(sep)})
-    df = df.explode(column)
-    df = df.reset_index(drop=True)
-    return df
+    pass

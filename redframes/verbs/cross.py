@@ -11,7 +11,4 @@ def cross(
     rhs: PandasDataFrame,
     postfix: tuple[str, str] = ("_lhs", "_rhs"),
 ) -> PandasDataFrame:
-    _check_type(postfix, tuple)
-    df = pd.merge(lhs, rhs, how="cross", suffixes=postfix)
-    df = df.reset_index(drop=True)
-    return df
+    pass

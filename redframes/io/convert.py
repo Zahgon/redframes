@@ -15,8 +15,7 @@ def unwrap(rdf: DataFrame) -> PandasDataFrame:
     pdf = rf.unwrap(rdf)
     ```
     """
-    _check_type(rdf, DataFrame)
-    return rdf._data.copy()
+    pass
 
 
 def wrap(pdf: PandasDataFrame) -> DataFrame:
@@ -29,12 +28,7 @@ def wrap(pdf: PandasDataFrame) -> DataFrame:
     rdf = rf.wrap(pdf)
     ```
     """
-    _check_type(pdf, PandasDataFrame)
-    _check_index(pdf)
-    _check_columns(pdf)
-    rdf = DataFrame()
-    rdf._data = pdf.copy()
-    return rdf
+    pass
 
 
 def convert(df: DataFrame | PandasDataFrame) -> PandasDataFrame | DataFrame:
@@ -48,8 +42,4 @@ def convert(df: DataFrame | PandasDataFrame) -> PandasDataFrame | DataFrame:
     redf = rf.convert(padf) # now a rf.DataFrame
     ```
     """
-    if isinstance(df, DataFrame):
-        return unwrap(df)
-    if isinstance(df, PandasDataFrame):
-        return wrap(df)
-    raise TypeError("must be rf.DataFrame | pd.DataFrame")
+    pass

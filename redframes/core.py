@@ -56,9 +56,7 @@ from .verbs import (
 
 def _wrap(data: PandasDataFrame) -> DataFrame:
     """Unsafe version of redframes.io.wrap()"""
-    df = DataFrame()
-    df._data = data
-    return df
+    pass
 
 
 class _TakeMixin:
@@ -105,7 +103,7 @@ class _TakeMixin:
         |     8 |
         |     9 |
         """
-        return _wrap(take(self._data, rows, **kwargs))
+        pass
 
 
 class _InterchangeMixin(_TakeMixin):
@@ -113,17 +111,17 @@ class _InterchangeMixin(_TakeMixin):
         self._data = data
 
     def __array__(self) -> NumpyArray:
-        return self._data.__array__()
+        pass
 
     def __dataframe__(self, nan_as_null=False, allow_copy=True) -> "PandasDataFrameXchg":  # type: ignore
-        return self._data.__dataframe__(nan_as_null, allow_copy)
+        pass
 
     def __len__(self) -> int:
-        return self._data.__len__()
+        pass
 
     @property
     def iloc(self):
-        return self._data.iloc
+        pass
 
 
 class _CommonMixin(_TakeMixin):
@@ -155,7 +153,7 @@ class _CommonMixin(_TakeMixin):
         |     3 |        6 |
         |     4 |       10 |
         """
-        return _wrap(accumulate(self._data, column, into))
+        pass
 
     def gather(
         self,
@@ -238,7 +236,7 @@ class _CommonMixin(_TakeMixin):
         |     1 | C     | jaz        | 2       |
         |     2 | D     | jaz        | 3       |
         """
-        return _wrap(gather(self._data, columns, beside, into))
+        pass
 
     def pack(self, column: Column, sep: str) -> DataFrame:
         """Collate and concatenate row values for a target column (opposite of unpack)
@@ -280,7 +278,7 @@ class _CommonMixin(_TakeMixin):
         | B     | 3|5   |
         | C     | 6     |
         """
-        return _wrap(pack(self._data, column, sep))
+        pass
 
     def rank(
         self,
@@ -320,7 +318,7 @@ class _CommonMixin(_TakeMixin):
         |    -6 |      7 |
         |     4 |      3 |
         """
-        return _wrap(rank(self._data, column, into, descending))
+        pass
 
     def rollup(self, over: dict[Column, tuple[Column, Func]]) -> DataFrame:
         """Apply summary functions and/or statistics to target columns
@@ -353,22 +351,20 @@ class _CommonMixin(_TakeMixin):
         |---------:|--------:|-------:|-------:|----------:|-------:|-------:|
         |        5 |       3 |     15 |      5 |         2 |     -5 |  54.93 |
         """
-        return _wrap(rollup(self._data, over))
+        pass
 
     def summarize(self, over: dict[Column, tuple[Column, Func]]) -> DataFrame:
-        message = "Marked for removal, please use `rollup` instead"
-        warnings.warn(message, FutureWarning)
-        return self.rollup(over)
+        pass
 
 
 class GroupedFrame(_CommonMixin):
     """GroupedFrame compatible with: `accumulate`, `gather`, `pack`, `rank`, `rollup`, `take`"""
 
     def __repr__(self) -> str:
-        return self._data.obj.__repr__()  # type: ignore
+        pass
 
     def _repr_html_(self) -> str:
-        return self._data.obj.to_html(index=True)  # type: ignore
+        pass
 
 
 class DataFrame(_CommonMixin, _InterchangeMixin):
@@ -385,11 +381,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |     1 | A     |
         |     2 | B     |
         """
-        _check_type(data, {dict, None})
-        if not data:
-            self._data = PandasDataFrame()
-        if isinstance(data, dict):
-            self._data = PandasDataFrame(data)
+        pass
 
     def __eq__(self, rhs: Any) -> bool:
         """Check if two DataFrames are equal to each other
@@ -406,9 +398,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         # True
         ```
         """
-        if not isinstance(rhs, DataFrame):
-            return False
-        return self._data.equals(rhs._data)
+        pass
 
     def __getitem__(self, key: Column) -> Values:
         """Retrive values (as a python list) from a specified column
@@ -421,13 +411,13 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         # [1, 2]
         ```
         """
-        return list(self._data[key])
+        pass
 
     def __repr__(self) -> str:
-        return self._data.__repr__()
+        pass
 
     def _repr_html_(self) -> str:
-        return self._data.to_html(index=True)
+        pass
 
     def __str__(self) -> str:
         """Return string constructor (for copy-and-pasting)
@@ -440,14 +430,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         # "rf.DataFrame({'foo': [1, 2], 'bar': ['A', 'B']})"
         ```
         """
-        data = self._data.to_dict(orient="list")
-        string = pprint.pformat(data, indent=4, sort_dicts=False, compact=True)
-        if "\n" in string:
-            string = " " + string[1:-1]
-            string = f"rf.DataFrame({{\n{string}\n}})"
-        else:
-            string = f"rf.DataFrame({string})"
-        return string
+        pass
 
     @property
     def columns(self) -> Columns:
@@ -461,7 +444,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         # ['foo', 'bar', 'baz']
         ```
         """
-        return list(self._data.columns)
+        pass
 
     @property
     def dimensions(self) -> dict[str, int]:
@@ -475,7 +458,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         # {'rows': 10, 'columns': 2}
         ```
         """
-        return dict(zip(["rows", "columns"], self._data.shape))
+        pass
 
     @property
     def empty(self) -> bool:
@@ -489,7 +472,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         # True
         ```
         """
-        return self._data.empty
+        pass
 
     @property
     def memory(self) -> str:
@@ -503,13 +486,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         # '326B'
         ```
         """
-        size = self._data.memory_usage(deep=True).sum()
-        power_labels = {40: "TB", 30: "GB", 20: "MB", 10: "KB"}
-        for power, label in power_labels.items():
-            if size >= (2**power):
-                approx_size = size // 2**power
-                return f"{approx_size} {label}"
-        return f"{size} B"
+        pass
 
     @property
     def types(self) -> dict[Column, type]:
@@ -523,20 +500,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         # {'foo': int, 'bar': object, 'baz': bool}
         ```
         """
-        numpy_types = {
-            NumpyType("O"): object,
-            NumpyType("int64"): int,
-            NumpyType("float64"): float,
-            NumpyType("bool"): bool,
-            NumpyType("datetime64"): DateTime,
-        }
-        raw_types = dict(self._data.dtypes)
-        clean_types = {}
-        for column in self.columns:
-            current = raw_types[column]
-            clean = numpy_types.get(current, current)  # type: ignore
-            clean_types[column] = clean
-        return clean_types
+        pass
 
     def append(self, other: DataFrame) -> DataFrame:
         """Append rows from another DataFrame
@@ -569,8 +533,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |     3 | C     | $     |
         |     4 | D     | @     |
         """
-        _check_type(other, DataFrame)
-        return _wrap(append(self._data, other._data))
+        pass
 
     def combine(
         self, columns: Columns, into: Column, sep: str, drop: bool = True
@@ -595,7 +558,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         | A::1  |
         | B::2  |
         """
-        return _wrap(combine(self._data, columns, into, sep, drop))
+        pass
 
     def cross(
         self, rhs: DataFrame | None = None, postfix: tuple[str, str] = ("_lhs", "_rhs")
@@ -651,9 +614,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |     3 |     2 |
         |     3 |     3 |
         """
-        rhs = self if (rhs == None) else rhs
-        _check_type(rhs, DataFrame)
-        return _wrap(cross(self._data, rhs._data, postfix))  # type: ignore
+        pass
 
     def dedupe(self, columns: LazyColumns | None = None) -> DataFrame:
         """Remove duplicate rows
@@ -702,7 +663,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |     2 | B     |
         |     2 | A     |
         """
-        return _wrap(dedupe(self._data, columns))
+        pass
 
     def denix(self, columns: LazyColumns | None = None) -> DataFrame:
         """Remove rows with *NaN/None* values
@@ -752,7 +713,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |     1 |     1 |
         |     3 |     3 |
         """
-        return _wrap(denix(self._data, columns))
+        pass
 
     def drop(self, columns: LazyColumns) -> DataFrame:
         """Drop entire columns
@@ -783,7 +744,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |     3 |
         |     4 |
         """
-        return _wrap(drop(self._data, columns))
+        pass
 
     def fill(
         self,
@@ -858,7 +819,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |     2 | B     |
         |   nan |       |
         """
-        return _wrap(fill(self._data, columns, direction, constant))
+        pass
 
     def filter(self, func: Func) -> DataFrame:
         """Keep rows matching specific conditions
@@ -908,7 +869,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         | A     |     1 |
         | B     |     4 |
         """
-        return _wrap(filter(self._data, func))
+        pass
 
     def group(self, by: LazyColumns) -> GroupedFrame:
         """Prepare groups for compatible verbs
@@ -1007,7 +968,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         | B     |     4 |     5 |
 
         """
-        return GroupedFrame(group(self._data, by))
+        pass
 
     def join(
         self,
@@ -1082,8 +1043,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         | C     |     3 | nan   |
         | D     |   nan | #     |
         """
-        _check_type(rhs, DataFrame)
-        return _wrap(join(self._data, rhs._data, on, how, postfix))
+        pass
 
     def mutate(self, over: dict[Column, Func]) -> DataFrame:
         """Create a new, or overwrite an existing column
@@ -1112,7 +1072,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |     2 |     2 | X4.0  | Jazz  |
         |     3 |     3 | X6.0  | Jazz  |
         """
-        return _wrap(mutate(self._data, over))
+        pass
 
     def rename(self, columns: dict[OldColumn, NewColumn]) -> DataFrame:
         """Rename column keys (from "old" to "new")
@@ -1136,7 +1096,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |     2 |     4 |
 
         """
-        return _wrap(rename(self._data, columns))
+        pass
 
     def replace(self, over: dict[Column, dict[OldValue, NewValue]]) -> DataFrame:
         """Replace matching values within columns (from "old" to "new")
@@ -1168,7 +1128,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |   222 |     1 |
         |     1 |     0 |
         """
-        return _wrap(replace(self._data, over))
+        pass
 
     def sample(self, rows: int | float, seed: int | None = None) -> DataFrame:
         """Randomly sample any number of rows
@@ -1222,7 +1182,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |     3 |    13 |
         |     1 |    11 |
         """
-        return _wrap(sample(self._data, rows, seed))
+        pass
 
     def select(self, columns: LazyColumns) -> DataFrame:
         """Select specific columns
@@ -1257,7 +1217,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |     1 |     5 |
         |     2 |     6 |
         """
-        return _wrap(select(self._data, columns))
+        pass
 
     def shuffle(self, seed: int | None = None) -> DataFrame:
         """Shuffle the order of all rows
@@ -1286,7 +1246,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |     0 |     5 |
         |     1 |     6 |
         """
-        return _wrap(shuffle(self._data, seed))
+        pass
 
     def sort(self, columns: LazyColumns, descending: bool = False) -> DataFrame:
         """Sort rows by specific columns
@@ -1339,7 +1299,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         | X     |    -2 |
         | Z     |     2 |
         """
-        return _wrap(sort(self._data, columns, descending))
+        pass
 
     def split(
         self, column: Column, into: Columns, sep: str, drop: bool = True
@@ -1366,7 +1326,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         | B     |     2 |
         | C:3   |       |
         """
-        return _wrap(split(self._data, column, into, sep, drop))
+        pass
 
     def spread(self, column: Column, using: Column) -> DataFrame:
         """Spread rows into columns (opposite of `gather`)
@@ -1396,7 +1356,7 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |   3 |   6 |
         | nan |   7 |
         """
-        return _wrap(spread(self._data, column, using))
+        pass
 
     def unpack(self, column: Column, sep: str) -> DataFrame:
         """'Explode' concatenated row values into multiple rows (opposite of `pack`)
@@ -1430,4 +1390,4 @@ class DataFrame(_CommonMixin, _InterchangeMixin):
         |     3 | E     |
         |     4 | F     |
         """
-        return _wrap(unpack(self._data, column, sep))
+        pass
